@@ -2,22 +2,20 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.config/emacs/bin:$PATH"
 export PATH="/usr/games:$PATH"
 export COLORTERM=truecolor
-
 # --- Self-Healing Package Installations ---
-# This checks if figlet or lolcat are missing and installs them automatically on boot
-if ! command -v figlet &> /dev/null || ! command -v lolcat &> /dev/null; then
-    echo "⚙️  First-time initialization: Installing workspace dependencies..."
-    sudo apt update -qq && sudo apt install -y -qq figlet lolcat > /dev/null 2>&1
+# Automatically ensures figlet, lolcat, tree, and bat are installed on startup
+if ! command -v figlet &> /dev/null || ! command -v lolcat &> /dev/null || ! command -v tree &> /dev/null || ! command -v batcat &> /dev/null; then
+    echo "⚙️  First-time initialization: Installing visual workspace dependencies..."
+    sudo apt update -qq && sudo apt install -y -qq figlet lolcat tree bat > /dev/null 2>&1
 fi
-#
-
 # --- Welcome Banner ---
+
 figlet -f slant "DoW - Workspace" | lolcat
 echo -e "\e[1;34m⚡ Active Disk Usage Status:\e[0m"
 df -h / | awk 'NR==2 {print "   Total Space: " $2 "  |  Used: " $3 " (" $5 ")  |  Available: " $4}' | lolcat
 echo "---------------------------------------------------------"
 
---- Doom Emacs Shortcuts ---
+# --- Doom Emacs Shortcuts ---
 alias em="emacs -nw"                   # Open Emacs in the terminal
 alias doom-sync="~/.config/emacs/bin/doom sync"  # Quick command to sync Doom config
 
@@ -56,3 +54,11 @@ alias gc="git commit -m"
 alias gp="git push"
 alias gl="git log --oneline --graph --decorate"
 alias dotfiles="/usr/bin/git --git-dir=\$HOME/.dotfiles/ --work-tree=\$HOME"
+
+# --- Mirror Dotfiles Shortcuts ---
+alias dgs="dotfiles status"
+alias dgd="dotfiles diff"
+alias dga="dotfiles add"
+alias dgc="dotfiles commit -m"
+alias dgp="dotfiles push"
+alias dgl="dotfiles log --oneline --graph --decorate"
