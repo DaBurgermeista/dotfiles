@@ -1,0 +1,37 @@
+# Don't show a new line before the prompt
+add_newline = false
+
+format = "$directory$git_branch$git_status$character"
+
+[directory]
+format = "[$path]($style)"
+truncate_to_repo = false
+truncation_length = 3
+style = "bold cyan"
+read_only = " 🔒"
+
+# Clean character symbol
+[character]
+success_symbol = "[➜](bold green)"
+error_symbol = "[✗](bold red)"
+
+# Clean Git config using standard characters
+[git_branch]
+symbol = "Git: "
+format = "on [$symbol$branch]($style)"
+style = "bold yellow"
+
+[git_status]
+# Displays git status indicators using standard, browser-safe text symbols
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+style = "bold red"
+conflicted = "="
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
